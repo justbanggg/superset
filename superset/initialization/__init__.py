@@ -239,6 +239,17 @@ class SupersetAppInitializer:  # pylint: disable=too-many-public-methods
         #
         # Setup API views
         #
+
+        # Register Superset's OpenAPI views (route-prefix-aware replacements
+        # for the FAB defaults which are disabled via FAB_ADD_OPENAPI_VIEWS).
+        if self.config.get("FAB_API_SWAGGER_UI"):
+            from flask_appbuilder.api.manager import SwaggerView
+
+            from superset.views.openapi import SupersetOpenApi
+
+            appbuilder.add_api(SupersetOpenApi)
+            appbuilder.add_view_no_menu(SwaggerView)
+
         appbuilder.add_api(AnnotationRestApi)
         appbuilder.add_api(AnnotationLayerRestApi)
         appbuilder.add_api(AsyncEventsRestApi)
