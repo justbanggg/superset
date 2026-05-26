@@ -374,6 +374,10 @@ LOGO_RIGHT_TEXT: Callable[[], str] | str = ""
 # ex: http://localhost:8080/swagger/v1
 FAB_API_SWAGGER_UI = True
 
+# Disable FAB's default OpenAPI views so Superset can register its own
+# that correctly handle APPLICATION_ROOT / SUPERSET_APP_ROOT prefixes.
+FAB_ADD_OPENAPI_VIEWS = False
+
 # ----------------------------------------------------
 # AUTHENTICATION CONFIG
 # ----------------------------------------------------
